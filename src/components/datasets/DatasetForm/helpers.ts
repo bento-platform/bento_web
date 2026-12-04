@@ -63,7 +63,7 @@ const PATH_META: Record<string, PathMeta> = {
   schema_version: { tab: "Core Info", section: "Schema version" },
   // Contacts
   primary_contact: { tab: "Contacts", section: "Primary contact" },
-  stakeholders: { tab: "Contacts", section: "Stakeholders", item: "Stakeholder" },
+  interestHolders: { tab: "Contacts", section: "Interest Holders", item: "Stakeholder" },
   // Links & Media
   links: { tab: "Links & Media", section: "Links", item: "Link" },
   typed_links: { tab: "Links & Media", section: "Typed links", item: "Typed link" },

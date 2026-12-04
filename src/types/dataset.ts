@@ -102,7 +102,7 @@ export const RoleValues = [
   "Data Custodian",
   "Data Manager",
   "Data Producer",
-  // External stakeholders
+  // External Interest Holders
   "Partner",
   "Stakeholder",
   "Community Representative",
@@ -298,7 +298,7 @@ export const Person = z.object({
   contact: Contact.nullable().optional(),
   location: nonEmptyString.nullable().optional(),
   orcid: orcidString.nullable().optional(),
-  /** Role(s) this individual holds in relation to the work (required for stakeholders) */
+  /** Role(s) this individual holds in relation to the work (required for Interest Holders) */
   roles: z.array(Role).default([]),
 });
 export type Person = z.infer<typeof Person>;
@@ -479,7 +479,7 @@ export const DatasetModelBase = z
       .optional(),
     /** Ontology resources needed to resolve CURIEs in keywords and clinical/phenotypic data */
     resources: z.array(VersionedOntologyResource).min(1).nullable().optional(),
-    stakeholders: z.array(PersonOrOrganization).min(1).nullable().optional(),
+    interestHolders: z.array(PersonOrOrganization).min(1).nullable().optional(),
     funding_sources: z
       .union([z.array(z.union([FundingSource, Link])), nonEmptyString])
       .nullable()
@@ -558,14 +558,14 @@ export const DatasetModelBase = z
       }
     }
 
-    if (data.stakeholders) {
-      const missingRoles = data.stakeholders
+    if (data.interestHolders) {
+      const missingRoles = data.interestHolders
         .filter((s): s is Person => s.type === "person" && s.roles.length === 0)
         .map((s) => s.name);
       if (missingRoles.length > 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: `stakeholder persons must have at least one role: ${JSON.stringify(missingRoles)}`,
+          message: `Interest Holders must have at least one role: ${JSON.stringify(missingRoles)}`,
         });
       }
     }
