@@ -104,7 +104,7 @@ export const RoleValues = [
   "Data Producer",
   // External Interest Holders
   "Partner",
-  "Stakeholder",
+  "Interest holder",
   "Community Representative",
   "Other",
 ] as const;
@@ -479,7 +479,7 @@ export const DatasetModelBase = z
       .optional(),
     /** Ontology resources needed to resolve CURIEs in keywords and clinical/phenotypic data */
     resources: z.array(VersionedOntologyResource).min(1).nullable().optional(),
-    interestHolders: z.array(PersonOrOrganization).min(1).nullable().optional(),
+    interest_holders: z.array(PersonOrOrganization).min(1).nullable().optional(),
     funding_sources: z
       .union([z.array(z.union([FundingSource, Link])), nonEmptyString])
       .nullable()
@@ -558,8 +558,8 @@ export const DatasetModelBase = z
       }
     }
 
-    if (data.interestHolders) {
-      const missingRoles = data.interestHolders
+    if (data.interest_holders) {
+      const missingRoles = data.interest_holders
         .filter((s): s is Person => s.type === "person" && s.roles.length === 0)
         .map((s) => s.name);
       if (missingRoles.length > 0) {

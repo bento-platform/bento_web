@@ -19,14 +19,14 @@ const ContactsTab = ({ form }: { form: FormInstance }) => (
     </Card>
 
     <Card title="Interest Holders" size="small">
-      <Form.List name="interestHolders">
+      <Form.List name="interest_holders">
         {(fields, { add, remove }) => (
           <>
             {fields.map(({ key, name }) => (
               <div key={key} style={{ position: "relative" }}>
                 <PersonOrOrganizationFields
                   namePrefix={[name]}
-                  absoluteNamePrefix={["interestHolders", name]}
+                  absoluteNamePrefix={["interest_holders", name]}
                   form={form}
                 />
                 <Button
