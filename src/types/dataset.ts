@@ -104,7 +104,7 @@ export const RoleValues = [
   "Data Producer",
   // External Interest Holders
   "Partner",
-  "Interest holder",
+  "Interest Holder",
   "Community Representative",
   "Other",
 ] as const;
