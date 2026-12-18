@@ -6,7 +6,7 @@
   "main": "src/index.tsx",
   "dependencies": {
     "@ant-design/icons": "~5.6.1",
-    "@ant-design/pro-components": "^2.8.10",
+    "@ant-design/pro-components": "^3.0.0",
     "@reduxjs/toolkit": "^1.9.7",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
